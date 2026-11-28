@@ -2,6 +2,10 @@
     width: 160px;
 }
 
+.confirmation-actions {
+    margin-inline-start: auto;
+}
+
 ::ng-deep .qr-code {
     svg {
         border-radius: 14px;
