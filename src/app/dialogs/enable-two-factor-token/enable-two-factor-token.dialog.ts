@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, model, OnInit, signal, viewChild } from '@angular/core';
+import { Clipboard } from '@angular/cdk/clipboard';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { MatDialogRef, MatDialogTitle, MatDialogContent, MatDialogActions } from '@angular/material/dialog';
 import QRCodeStyling from 'qr-code-styling';
@@ -7,7 +8,7 @@ import { MessagesService } from 'src/app/services/common/messages.service';
 import { AccountService } from 'src/app/services/http/account.service';
 import { FormsModule } from '@angular/forms';
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
+import { MatFormField, MatLabel, MatError, MatSuffix } from '@angular/material/form-field';
 import { InputActivityDirective } from '../../directives/input-activity.directive';
 import { MatInput } from '@angular/material/input';
 import { MatDivider } from '@angular/material/list';
@@ -18,7 +19,7 @@ import { MatButton } from '@angular/material/button';
     templateUrl: 'enable-two-factor-token.dialog.html',
     styleUrls: ['enable-two-factor-token.dialog.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormsModule, MatDialogTitle, CdkScrollable, MatDialogContent, MatFormField, MatLabel, InputActivityDirective, MatInput, MatError, MatDivider, MatDialogActions, MatButton, TranslatePipe]
+    imports: [FormsModule, MatDialogTitle, CdkScrollable, MatDialogContent, MatFormField, MatLabel, InputActivityDirective, MatInput, MatError, MatSuffix, MatDivider, MatDialogActions, MatButton, TranslatePipe]
 })
 export class EnableTwoFactorTokenDialog implements OnInit {
     protected twoFactorToken = signal<TwoFactorToken | undefined>(undefined);
@@ -28,6 +29,7 @@ export class EnableTwoFactorTokenDialog implements OnInit {
     private canvas = viewChild<ElementRef<HTMLCanvasElement> | undefined>('canvas');
     
     private accountService = inject(AccountService);
+    private clipboard = inject(Clipboard);
     private messageService = inject(MessagesService);
     private dialogRef = inject(MatDialogRef<EnableTwoFactorTokenDialog>);
     private translateService = inject(TranslateService);
@@ -76,6 +78,14 @@ export class EnableTwoFactorTokenDialog implements OnInit {
             }
     }
 
+    protected copySetupKey(key: string): void {
+        this.copyToClipboard(key, 'dialogs.enableTwoFactorToken.messages.setupKeyCopied');
+    }
+
+    protected copyBackupCodes(codes: string[]): void {
+        this.copyToClipboard(codes.join('\n'), 'dialogs.enableTwoFactorToken.messages.backupCodesCopied');
+    }
+
     protected onNoClick(): void {
         this.dialogRef.close();
     }
@@ -88,6 +98,12 @@ export class EnableTwoFactorTokenDialog implements OnInit {
         } catch (error) {
             console.error(error);
             this.messageService.showServerError(error);
+        }
+    }
+
+    private copyToClipboard(text: string, messageKey: string): void {
+        if (this.clipboard.copy(text)) {
+            this.messageService.showSuccess(this.translateService.instant(messageKey));
         }
     }
 }

@@ -881,13 +881,17 @@
         "code": "Code"
       },
       "messages": {
+        "backupCodesCopied": "Die Backup-Codes wurden in die Zwischenablage kopiert.",
+        "setupKeyCopied": "Der Einrichtungsschlüssel wurde in die Zwischenablage kopiert.",
         "twoFactorAuthenticationEnabled": "Zwei-Faktor-Authentifizierung aktiviert."
       },
       "texts": {
         "backupCodes": "Backup-Codes",
+        "copyBackupCodes": "Backup-Codes kopieren",
         "enableTwoFactorAuthentication2fa": "Zwei-Faktor-Authentifizierung (2FA) aktivieren",
         "keepBackupCodes": "Bewahren Sie diese Codes bitte sicher auf, falls Sie einmal nicht auf Ihre Authentifizierungs-App zugreifen können.",
         "scanQrCodeWith2faApplication": "Scannen Sie den QR-Code mit einer 2FA-Anwendung, z. B. Authy oder Google Authenticator.",
+        "setupKey": "Einrichtungsschlüssel",
         "tokenIsRequired": "Token ist erforderlich."
       }
     },

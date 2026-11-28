@@ -881,13 +881,17 @@
         "code": "Koodi"
       },
       "messages": {
+        "backupCodesCopied": "Varakoodit kopioitiin leikepöydälle.",
+        "setupKeyCopied": "Määritysavain kopioitiin leikepöydälle.",
         "twoFactorAuthenticationEnabled": "Kaksivaiheinen todennus käytössä."
       },
       "texts": {
         "backupCodes": "Varakoodit",
+        "copyBackupCodes": "Kopioi varakoodit",
         "enableTwoFactorAuthentication2fa": "Ota kaksivaiheinen todennus käyttöön (2FA)",
         "keepBackupCodes": "Säilytä nämä koodit siltä varalta, että et voi käyttää todennussovellusta.",
         "scanQrCodeWith2faApplication": "Skannaa QR-koodi 2FA-sovelluksella, esimerkiksi Authy tai Google Authenticator.",
+        "setupKey": "Määritysavain",
         "tokenIsRequired": "Tunnus vaaditaan."
       }
     },

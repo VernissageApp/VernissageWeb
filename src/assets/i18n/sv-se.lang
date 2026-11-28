@@ -881,13 +881,17 @@
         "code": "Kod"
       },
       "messages": {
+        "backupCodesCopied": "Reservkoderna har kopierats till urklipp.",
+        "setupKeyCopied": "Konfigurationsnyckeln har kopierats till urklipp.",
         "twoFactorAuthenticationEnabled": "Two factor authentication enabled."
       },
       "texts": {
         "backupCodes": "Säkerhetskopieringskoder",
+        "copyBackupCodes": "Kopiera säkerhetskopieringskoder",
         "enableTwoFactorAuthentication2fa": "Aktivera tvåfaktorsautentisering (2FA)",
         "keepBackupCodes": "Behåll dessa koder om du inte kan komma åt autentiseringsappen.",
         "scanQrCodeWith2faApplication": "SkannaQR-koden med en2FA-applikation, somAuthyellerGoogle Authenticator.",
+        "setupKey": "Konfigurationsnyckel",
         "tokenIsRequired": "Token krävs."
       }
     },
