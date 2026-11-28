@@ -881,13 +881,17 @@
         "code": "Kode"
       },
       "messages": {
+        "backupCodesCopied": "Reservekodene er kopiert til utklippstavlen.",
+        "setupKeyCopied": "Oppsettsnøkkelen er kopiert til utklippstavlen.",
         "twoFactorAuthenticationEnabled": "Tofaktorautentisering aktivert."
       },
       "texts": {
         "backupCodes": "Backup-koder",
+        "copyBackupCodes": "Kopier backup-koder",
         "enableTwoFactorAuthentication2fa": "Aktiver tofaktorautentisering (2FA)",
         "keepBackupCodes": "Behold disse kodene i tilfelle du ikke får tilgang til autentiseringsappen.",
         "scanQrCodeWith2faApplication": "SkannQR-koden med et2FA-program, for eksempelAuthyellerGoogle Authenticator.",
+        "setupKey": "Oppsettsnøkkel",
         "tokenIsRequired": "Token er påkrevd."
       }
     },

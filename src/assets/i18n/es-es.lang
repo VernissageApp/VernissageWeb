@@ -881,13 +881,17 @@
         "code": "Código"
       },
       "messages": {
+        "backupCodesCopied": "Los códigos de respaldo se han copiado al portapapeles.",
+        "setupKeyCopied": "La clave de configuración se ha copiado al portapapeles.",
         "twoFactorAuthenticationEnabled": "Autenticación de dos factores habilitada."
       },
       "texts": {
         "backupCodes": "Códigos de respaldo",
+        "copyBackupCodes": "Copiar códigos de respaldo",
         "enableTwoFactorAuthentication2fa": "Habilitar la autenticación de dos factores (2FA)",
         "keepBackupCodes": "Guarda estos códigos en caso de que no puedas acceder a la aplicación de autenticación.",
         "scanQrCodeWith2faApplication": "Escanea el códigoQR con una aplicación 2FA, como Authy o Google Authenticator.",
+        "setupKey": "Clave de configuración",
         "tokenIsRequired": "Se requiere token."
       }
     },

@@ -881,13 +881,17 @@
         "code": "Kod"
       },
       "messages": {
+        "backupCodesCopied": "Kody zapasowe zostały skopiowane do schowka.",
+        "setupKeyCopied": "Klucz konfiguracyjny został skopiowany do schowka.",
         "twoFactorAuthenticationEnabled": "Włączono uwierzytelnianie dwuskładnikowe."
       },
       "texts": {
         "backupCodes": "Kody zapasowe",
+        "copyBackupCodes": "Kopiuj kody zapasowe",
         "enableTwoFactorAuthentication2fa": "Włącz uwierzytelnianie dwuskładnikowe (2FA)",
         "keepBackupCodes": "Zachowaj te kody na wypadek utraty dostępu do aplikacji uwierzytelniającej.",
         "scanQrCodeWith2faApplication": "Zeskanuj kod QR aplikacją 2FA, np. Authy albo Google Authenticator.",
+        "setupKey": "Klucz konfiguracyjny",
         "tokenIsRequired": "Token jest wymagany."
       }
     },

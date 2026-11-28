@@ -881,13 +881,17 @@
         "code": "Code"
       },
       "messages": {
+        "backupCodesCopied": "Les codes de secours ont été copiés dans le presse-papiers.",
+        "setupKeyCopied": "La clé de configuration a été copiée dans le presse-papiers.",
         "twoFactorAuthenticationEnabled": "Authentification à deux facteurs activée."
       },
       "texts": {
         "backupCodes": "Codes de secours",
+        "copyBackupCodes": "Copier les codes de secours",
         "enableTwoFactorAuthentication2fa": "Activer l’authentification à deux facteurs (2FA)",
         "keepBackupCodes": "Conservez ces codes au cas où vous ne pourriez pas accéder à l’application d’authentification.",
         "scanQrCodeWith2faApplication": "Scannez le QR code avec une application 2FA, telle que Authy ou Proton Authenticator.",
+        "setupKey": "Clé de configuration",
         "tokenIsRequired": "Un code est requis."
       }
     },
