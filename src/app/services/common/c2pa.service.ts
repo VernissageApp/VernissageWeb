@@ -246,6 +246,18 @@ export class C2paService {
     }
 
     private getAuthor(manifest: C2paManifest): string | undefined {
+        const creator = manifest.assertions
+            ?.filter(assertion => /^cawg\.metadata(?:__\d+)?$/.test(assertion.label ?? ''))
+            .flatMap(assertion => {
+                const names = this.getObjectProperty(assertion.data, 'dc:creator');
+                return Array.isArray(names) ? names : [names];
+            })
+            .map(name => typeof name === 'string' ? name.trim() : undefined)
+            .find(Boolean);
+        if (creator) {
+            return creator;
+        }
+
         const creativeWorkAssertion = manifest.assertions?.find(assertion => assertion.label?.includes('schema-org.CreativeWork'));
         const author = this.getStringValue(creativeWorkAssertion?.data, 'author');
         if (author) {
@@ -268,7 +280,7 @@ export class C2paService {
         const identityAssertion = manifest.assertions?.find(assertion => assertion.label === 'cawg.identity');
         const signatureInfo = this.getObjectProperty(identityAssertion?.data, 'signature_info');
 
-        return this.getStringValue(signatureInfo, 'issuer') ?? this.getAuthor(manifest);
+        return this.getStringValue(signatureInfo, 'issuer');
     }
 
     private getActionsLabel(manifest: C2paManifest): string | undefined {
