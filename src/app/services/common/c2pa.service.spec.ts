@@ -131,6 +131,54 @@ describe('C2PA verification', () => {
         expect((await readCredentials({}, file, 'image/jpeg')).verificationStatus).toBe('untrusted');
     });
 
+    it.each([
+        { metadata: { 'dc:creator': [' ', 'Current Author'] }, expected: 'Current Author' },
+        { metadata: undefined, expected: 'Legacy Author' },
+        { metadata: { 'dc:creator': [' '] }, expected: 'Legacy Author' }
+    ])('reads the author from CAWG metadata before falling back to CreativeWork ($expected)', async ({ metadata, expected }) => {
+        const assertions = [
+            { label: 'stds.schema-org.CreativeWork', data: { author: [{ name: 'Legacy Author' }] } }
+        ];
+        const result = await readCredentials({
+            validation_state: 'Trusted',
+            manifests: {
+                test: { assertions: metadata ? [...assertions, { label: 'cawg.metadata', data: metadata }] : assertions }
+            }
+        });
+        expect(result.author).toBe(expected);
+        expect(result.identity).toBeUndefined();
+        expect(result.verificationStatus).toBe('verified');
+    });
+
+    it('finds the author in an additional CAWG metadata assertion', async () => {
+        const result = await readCredentials({
+            manifests: {
+                test: { assertions: [
+                    { label: 'cawg.metadata', data: { 'dc:title': 'Photo' } },
+                    { label: 'cawg.metadata__1', data: { 'dc:creator': ['Current Author'] } }
+                ] }
+            }
+        });
+        expect(result.author).toBe('Current Author');
+    });
+
+    it('keeps the author, identity issuer, and manifest signer separate', async () => {
+        const result = await readCredentials({
+            manifests: {
+                test: {
+                    assertions: [
+                        { label: 'cawg.metadata', data: { 'dc:creator': ['Declared Author'] } },
+                        { label: 'cawg.identity', data: { signature_info: { issuer: 'Identity Issuer' } } }
+                    ],
+                    signature_info: { issuer: 'Manifest Signer' }
+                }
+            }
+        });
+        expect(result.author).toBe('Declared Author');
+        expect(result.identity).toBe('Identity Issuer');
+        expect(result.signatureIssuer).toBe('Manifest Signer');
+    });
+
     it.each(['Invalid', undefined, null, 'unknown'])('does not claim verification for state %s', async validation_state => {
         expect((await readCredentials({ validation_state })).verificationStatus).toBe(validation_state === 'Invalid' ? 'invalid' : 'unknown');
     });

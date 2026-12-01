@@ -470,10 +470,15 @@
                                     </div>
                                 }
                                 <div class="flex-col gap-8">
-                                    @if (contentCredentialsInternal.author || contentCredentialsInternal.signatureIssuer) {
+                                    @if (contentCredentialsInternal.author; as author) {
                                         <div>
                                             <span class="text-muted">{{ 'pages.status.contentCredentials.author' | translate }}</span>
-                                            <span class="margin-left-10">{{ contentCredentialsInternal.author ?? contentCredentialsInternal.signatureIssuer }}</span>
+                                            <span class="margin-left-10">{{ author }}</span>
+                                        </div>
+                                    } @else if (contentCredentialsInternal.signatureIssuer) {
+                                        <div>
+                                            <span class="text-muted">{{ 'dialogs.contentCredentials.labels.signedBy' | translate }}</span>
+                                            <span class="margin-left-10">{{ contentCredentialsInternal.signatureIssuer }}</span>
                                         </div>
                                     }
 
