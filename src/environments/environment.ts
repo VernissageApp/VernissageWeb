@@ -4,7 +4,7 @@
 
 export const environment = {
     production: false,
-    version: '1.45.3-buildx'
+    version: '1.46.0-buildx'
 };
 
 /*
