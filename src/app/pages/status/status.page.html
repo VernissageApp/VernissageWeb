@@ -110,550 +110,531 @@
                 <div class="status-right-column flex-grow-2" [class.status-right-column-mobile]="isHandset()" [style.flex]="isHandset() ? '1 1 auto' : '0 0 440px'" [style.height]="isHandset() ? 'auto' : '100%'" [style.overflow-y]="isHandset() ? 'visible' : 'auto'" [style.padding-left.px]="isHandset() ? 10 : 0" [style.padding-right.px]="isHandset() ? 10 : 16" [style.padding-top.px]="10" [style.padding-bottom.px]="isHandset() ? 10 : 5" style="min-width: 0;">
 
                     <!-- Status data -->
-                    <mat-card class="status-details-card margin-bottom-20" appearance="outlined">
-                        <mat-card-content>
+                    <div class="status-section">
+                        <div class="flex-row flex-wrap flex-align-center">
 
-                            <div class="flex-row flex-wrap flex-align-center">
-
-                                <!-- Actions panel -->
-                                @if (isLoggedIn()) {
-                                    @if (!mainStatusInternal.reblogged) {
-                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.boost' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.boost' | translate" [disabled]="isDuringBoostProcessing() || isInVersionMode()" (click)="reblog()">
-                                            <mat-icon class="outline-symbol">rocket_launch</mat-icon>
-                                        </button>
-                                    }
-
-                                    @if (mainStatusInternal.reblogged) {
-                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unboost' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unboost' | translate" [disabled]="isDuringBoostProcessing() || isInVersionMode()" (click)="unreblog()">
-                                            <mat-icon class="fill-symbol">rocket_launch</mat-icon>
-                                        </button>
-                                    }
-
-                                    @if (!mainStatusInternal.favourited) {
-                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.like' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.like' | translate" [disabled]="isDuringFavouriteProcessing() || isInVersionMode()" (click)="favourite()">
-                                            <mat-icon class="outline-symbol">grade</mat-icon>
-                                        </button>
-                                    }
-
-                                    @if (mainStatusInternal.favourited) {
-                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unlike' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unlike' | translate" [disabled]="isDuringFavouriteProcessing() || isInVersionMode()" (click)="unfavourite()">
-                                            <mat-icon class="fill-symbol">grade</mat-icon>
-                                        </button>
-                                    }
-
-                                    @if (!mainStatusInternal.bookmarked) {
-                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.bookmark' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.bookmark' | translate" [disabled]="isDuringBookmarkProcessing() || isInVersionMode()" (click)="bookmark()">
-                                            <mat-icon class="outline-symbol">bookmark</mat-icon>
-                                        </button>
-                                    }
-
-                                    @if (mainStatusInternal.bookmarked) {
-                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unbookmark' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unbookmark' | translate" [disabled]="isDuringBookmarkProcessing() || isInVersionMode()" (click)="unbookmark()">
-                                            <mat-icon class="fill-symbol">bookmark</mat-icon>
-                                        </button>
-                                    }
-
-                                    @if (shouldDisplayFeatureButton()) {
-                                        @if (!mainStatusInternal.featured) {
-                                            <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.feature' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.feature' | translate" [disabled]="isDuringFeatureProcessing() || isInVersionMode()" (click)="feature()">
-                                                <mat-icon class="outline-symbol">stars</mat-icon>
-                                            </button>
-                                        }
-
-                                        @if (mainStatusInternal.featured) {
-                                            <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unfeature' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unfeature' | translate" [disabled]="isDuringFeatureProcessing() || isInVersionMode()" (click)="unfeature()">
-                                                <mat-icon class="fill-symbol">stars</mat-icon>
-                                            </button>
-                                        }
-                                    }
-
-                                    <button matIconButton [matMenuTriggerFor]="menu" [disabled]="isInVersionMode()" class="margin-right-10" [attr.aria-label]="'common.labels.moreOptions' | translate">
-                                        <mat-icon>more_vert</mat-icon>
+                            <!-- Actions panel -->
+                            @if (isLoggedIn()) {
+                                @if (!mainStatusInternal.reblogged) {
+                                    <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.boost' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.boost' | translate" [disabled]="isDuringBoostProcessing() || isInVersionMode()" (click)="reblog()">
+                                        <mat-icon class="outline-symbol">rocket_launch</mat-icon>
                                     </button>
-                                    <mat-menu #menu="matMenu">
-                                        <button mat-menu-item (click)="onBoostedByDialog()">
-                                            <mat-icon class="fill-symbol">rocket_launch</mat-icon>
-                                            <span>{{ 'pages.status.menu.boostedBy' | translate }}</span>
+                                }
+
+                                @if (mainStatusInternal.reblogged) {
+                                    <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unboost' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unboost' | translate" [disabled]="isDuringBoostProcessing() || isInVersionMode()" (click)="unreblog()">
+                                        <mat-icon class="fill-symbol">rocket_launch</mat-icon>
+                                    </button>
+                                }
+
+                                @if (!mainStatusInternal.favourited) {
+                                    <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.like' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.like' | translate" [disabled]="isDuringFavouriteProcessing() || isInVersionMode()" (click)="favourite()">
+                                        <mat-icon class="outline-symbol">grade</mat-icon>
+                                    </button>
+                                }
+
+                                @if (mainStatusInternal.favourited) {
+                                    <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unlike' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unlike' | translate" [disabled]="isDuringFavouriteProcessing() || isInVersionMode()" (click)="unfavourite()">
+                                        <mat-icon class="fill-symbol">grade</mat-icon>
+                                    </button>
+                                }
+
+                                @if (!mainStatusInternal.bookmarked) {
+                                    <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.bookmark' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.bookmark' | translate" [disabled]="isDuringBookmarkProcessing() || isInVersionMode()" (click)="bookmark()">
+                                        <mat-icon class="outline-symbol">bookmark</mat-icon>
+                                    </button>
+                                }
+
+                                @if (mainStatusInternal.bookmarked) {
+                                    <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unbookmark' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unbookmark' | translate" [disabled]="isDuringBookmarkProcessing() || isInVersionMode()" (click)="unbookmark()">
+                                        <mat-icon class="fill-symbol">bookmark</mat-icon>
+                                    </button>
+                                }
+
+                                @if (shouldDisplayFeatureButton()) {
+                                    @if (!mainStatusInternal.featured) {
+                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.feature' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.feature' | translate" [disabled]="isDuringFeatureProcessing() || isInVersionMode()" (click)="feature()">
+                                            <mat-icon class="outline-symbol">stars</mat-icon>
                                         </button>
-                                        <button mat-menu-item (click)="onFavouritedByDialog()">
-                                            <mat-icon class="fill-symbol">grade</mat-icon>
-                                            <span>{{ 'pages.status.menu.favouritedBy' | translate }}</span>
+                                    }
+
+                                    @if (mainStatusInternal.featured) {
+                                        <button matIconButton class="margin-right-10" [matTooltip]="'pages.status.actions.unfeature' | translate" matTooltipPosition="above" [attr.aria-label]="'pages.status.actions.unfeature' | translate" [disabled]="isDuringFeatureProcessing() || isInVersionMode()" (click)="unfeature()">
+                                            <mat-icon class="fill-symbol">stars</mat-icon>
                                         </button>
-                                        <mat-divider />
-                                        @if (!mainStatusInternal.isLocal) {
-                                            <button mat-menu-item (click)="onOpenOriginalPage()">
-                                                <mat-icon class="fill-symbol">export_notes</mat-icon>
-                                                <span>{{ 'pages.status.menu.openOriginalPage' | translate }}</span>
+                                    }
+                                }
+
+                                <button matIconButton [matMenuTriggerFor]="menu" [disabled]="isInVersionMode()" class="margin-right-10" [attr.aria-label]="'common.labels.moreOptions' | translate">
+                                    <mat-icon>more_vert</mat-icon>
+                                </button>
+                                <mat-menu #menu="matMenu">
+                                    <button mat-menu-item (click)="onBoostedByDialog()">
+                                        <mat-icon class="fill-symbol">rocket_launch</mat-icon>
+                                        <span>{{ 'pages.status.menu.boostedBy' | translate }}</span>
+                                    </button>
+                                    <button mat-menu-item (click)="onFavouritedByDialog()">
+                                        <mat-icon class="fill-symbol">grade</mat-icon>
+                                        <span>{{ 'pages.status.menu.favouritedBy' | translate }}</span>
+                                    </button>
+                                    <mat-divider />
+                                    @if (!mainStatusInternal.isLocal) {
+                                        <button mat-menu-item (click)="onOpenOriginalPage()">
+                                            <mat-icon class="fill-symbol">export_notes</mat-icon>
+                                            <span>{{ 'pages.status.menu.openOriginalPage' | translate }}</span>
+                                        </button>
+                                    }
+                                    <button mat-menu-item (click)="onCopyLinkToPost()">
+                                        <mat-icon class="fill-symbol">file_copy</mat-icon>
+                                        <span>{{ 'pages.status.menu.copyLinkToPost' | translate }}</span>
+                                    </button>
+                                    @if (shouldDisplayPinButton()) {
+                                        @if (!mainStatusInternal.pinnedAt) {
+                                            <button mat-menu-item [disabled]="isDuringPinProcessing() || isInVersionMode()" (click)="pin()">
+                                                <mat-icon class="outline-symbol">keep</mat-icon>
+                                                <span>{{ 'pages.status.menu.pin' | translate }}</span>
+                                            </button>
+                                        } @else {
+                                            <button mat-menu-item [disabled]="isDuringPinProcessing() || isInVersionMode()" (click)="unpin()">
+                                                <mat-icon class="outline-symbol">keep_off</mat-icon>
+                                                <span>{{ 'pages.status.menu.unpin' | translate }}</span>
                                             </button>
                                         }
-                                        <button mat-menu-item (click)="onCopyLinkToPost()">
-                                            <mat-icon class="fill-symbol">file_copy</mat-icon>
-                                            <span>{{ 'pages.status.menu.copyLinkToPost' | translate }}</span>
+                                    }
+                                    <mat-divider />
+                                    <button mat-menu-item (click)="onReportDialog(mainStatusInternal)">
+                                        <mat-icon class="outline-symbol">report</mat-icon>
+                                        <span>{{ 'pages.status.menu.report' | translate }}</span>
+                                    </button>
+                                    @if (shouldDisplayEventsButton()) {
+                                        <button mat-menu-item (click)="onStatusEvents()">
+                                            <mat-icon class="outline-symbol">call_split</mat-icon>
+                                            <span>{{ 'pages.status.menu.events' | translate }}</span>
                                         </button>
-                                        @if (shouldDisplayPinButton()) {
-                                            @if (!mainStatusInternal.pinnedAt) {
-                                                <button mat-menu-item [disabled]="isDuringPinProcessing() || isInVersionMode()" (click)="pin()">
-                                                    <mat-icon class="outline-symbol">keep</mat-icon>
-                                                    <span>{{ 'pages.status.menu.pin' | translate }}</span>
-                                                </button>
-                                            } @else {
-                                                <button mat-menu-item [disabled]="isDuringPinProcessing() || isInVersionMode()" (click)="unpin()">
-                                                    <mat-icon class="outline-symbol">keep_off</mat-icon>
-                                                    <span>{{ 'pages.status.menu.unpin' | translate }}</span>
-                                                </button>
+                                    }
+                                    @if (shouldDisplayEditButton()) {
+                                        <button mat-menu-item (click)="onEditStatus()">
+                                            <mat-icon class="outline-symbol">edit</mat-icon>
+                                            <span>{{ 'common.actions.edit' | translate }}</span>
+                                        </button>
+                                    }
+                                    @if (shouldDisplayDeleteButton()) {
+                                        <button mat-menu-item (click)="onDeleteStatus()">
+                                            <mat-icon class="outline-symbol">delete</mat-icon>
+                                            <span>{{ 'common.actions.delete' | translate }}</span>
+                                        </button>
+                                    }
+                                </mat-menu>
+
+                                @if (isDuringBoostProcessing() || isDuringFavouriteProcessing() || isDuringBookmarkProcessing() || isDuringFeatureProcessing() || isDuringPinProcessing()) {
+                                    <mat-spinner class="display-inline-block" [diameter]="18" />
+                                }
+                            }
+
+                        </div>
+
+                        <!-- Reblog user card -->
+                        @if (status()?.reblog) {
+                            @if (status()?.user; as userObject) {
+                                <div class="reblog-user-row flex-row flex-align-center gap-8">
+                                    <mat-icon class="text-muted">repeat</mat-icon>
+                                    <app-mini-user-card [user]="userObject" />
+                                </div>
+                            }
+                        }
+
+                        <!-- User card -->
+                        <app-user-card [user]="mainStatusInternal.user" />
+
+                        <!-- Note -->
+                        <div appHrefToRouterLink>
+                            <div id="note" class="note margin-top-10 margin-bottom-10" appNoteProcessor [innerHTML]="rendered()"></div>
+                        </div>
+
+                        <!-- Followed hashtags -->
+                        @if (sharedFollowedHashtags().length > 0) {
+                            <div class="text-muted fs-90">{{ 'pages.status.followedTagsInThisStatus' | translate }}</div>
+                            <div class="followed-hashtags" [attr.aria-label]="'pages.status.hashtagsAriaLabel' | translate">
+                                @for (hashtagName of sharedFollowedHashtags(); track hashtagName) {
+                                    <app-tag>{{ "#" + hashtagName }}</app-tag>
+                                }
+                            </div>
+                        }
+
+                        <!-- Alt text -->
+                        @if (showAlternativeText() && altStatus()) {
+                            <div class="status-metadata-row alt margin-bottom-10">
+                                <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.alt' | translate">remove_red_eye</mat-icon>
+                                <span class="alt-label">{{ altStatus() }}</span>
+                            </div>
+                        }
+
+                        <!-- Category -->
+                        @if (mainStatusInternal.category) {
+                            <div class="status-metadata-row category margin-bottom-10">
+                                <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.category' | translate">loyalty</mat-icon>
+                                <span class="category-label">{{ mainStatusInternal.category.name }}</span>
+                            </div>
+                        }
+
+                        <!-- Location -->
+                        @if (location()) {
+                            <div class="status-metadata-row location margin-bottom-10">
+                                <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.place' | translate">place</mat-icon>
+                                @if (location()?.name) {
+                                    <span class="location-label"><a class="dashed" target="_blank" [href]="mapsUrl()">{{ location()?.name }}</a> ({{ location()?.country?.name }})</span>
+                                }
+                            </div>
+                        }
+                        @if (!location() && hasGpsCoordinations()) {
+                            <div class="status-metadata-row location margin-bottom-10">
+                                <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.place' | translate">place</mat-icon>
+                                <span class="location-label"><a class="dashed" target="_blank" [href]="mapsUrl()">{{ 'pages.status.openMap' | translate }}</a> <small class="text-muted"> ({{ gpsLatitudeToDisplay() }}, {{ gpsLongitudeToDisplay() }})</small></span>
+                            </div>
+                        }
+
+                        <!-- License -->
+                        @if (license(); as internalLicense) {
+                            <div class="status-metadata-row license margin-bottom-10">
+                                <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.license' | translate">license</mat-icon>
+                                @if (internalLicense.name) {
+                                    <span class="license-label">
+                                        @if (internalLicense.url) {
+                                            <a class="dashed" target="_blank" [href]="internalLicense.url">{{ internalLicense.name }}</a>
+                                            @if (internalLicense.code) {
+                                                ({{ internalLicense.code }})
+                                            }
+                                        } @else {
+                                            {{ internalLicense.name }}
+                                            @if (internalLicense.code) {
+                                                ({{ internalLicense.code }})
                                             }
                                         }
-                                        <mat-divider />
-                                        <button mat-menu-item (click)="onReportDialog(mainStatusInternal)">
-                                            <mat-icon class="outline-symbol">report</mat-icon>
-                                            <span>{{ 'pages.status.menu.report' | translate }}</span>
-                                        </button>
-                                        @if (shouldDisplayEventsButton()) {
-                                            <button mat-menu-item (click)="onStatusEvents()">
-                                                <mat-icon class="outline-symbol">call_split</mat-icon>
-                                                <span>{{ 'pages.status.menu.events' | translate }}</span>
-                                            </button>
-                                        }
-                                        @if (shouldDisplayEditButton()) {
-                                            <button mat-menu-item (click)="onEditStatus()">
-                                                <mat-icon class="outline-symbol">edit</mat-icon>
-                                                <span>{{ 'common.actions.edit' | translate }}</span>
-                                            </button>
-                                        }
-                                        @if (shouldDisplayDeleteButton()) {
-                                            <button mat-menu-item (click)="onDeleteStatus()">
-                                                <mat-icon class="outline-symbol">delete</mat-icon>
-                                                <span>{{ 'common.actions.delete' | translate }}</span>
-                                            </button>
-                                        }
-                                    </mat-menu>
-
-                                    @if (isDuringBoostProcessing() || isDuringFavouriteProcessing() || isDuringBookmarkProcessing() || isDuringFeatureProcessing() || isDuringPinProcessing()) {
-                                        <mat-spinner class="display-inline-block" [diameter]="18" />
-                                    }
+                                    </span>
                                 }
-
                             </div>
+                        }
 
-                            <!-- Reblog user card -->
-                            @if (status()?.reblog) {
-                                @if (status()?.user; as userObject) {
-                                    <div class="reblog-user-row flex-row flex-align-center gap-8">
-                                        <mat-icon class="text-muted">repeat</mat-icon>
-                                        <app-mini-user-card [user]="userObject" />
-                                    </div>
-                                }
-                            }
+                        <!-- Exif -->
+                        @if (exif(); as exifInternal) {
+                            <div class="exif">
+                                @if (exifInternal.make || exifInternal.model) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.camera' | translate">camera_alt</mat-icon>
+                                        <span class="exif-label">
+                                            @if (exifInternal.make) {
+                                                <span>{{ exifInternal.make }}</span>&nbsp;
+                                            }
 
-                            <!-- User card -->
-                            <app-user-card [user]="mainStatusInternal.user" />
-
-                            <!-- Note -->
-                            <div appHrefToRouterLink>
-                                <div id="note" class="note margin-top-10 margin-bottom-10" appNoteProcessor [innerHTML]="rendered()"></div>
-                            </div>
-
-                            <!-- Followed hashtags -->
-                            @if (sharedFollowedHashtags().length > 0) {
-                                <div class="text-muted fs-90">{{ 'pages.status.followedTagsInThisStatus' | translate }}</div>
-                                <div class="followed-hashtags" [attr.aria-label]="'pages.status.hashtagsAriaLabel' | translate">
-                                    @for (hashtagName of sharedFollowedHashtags(); track hashtagName) {
-                                        <app-tag>{{ "#" + hashtagName }}</app-tag>
-                                    }
-                                </div>
-                            }
-
-                            <!-- Alt text -->
-                            @if (showAlternativeText() && altStatus()) {
-                                <div class="flex-row alt margin-bottom-10">
-                                    <div>
-                                        <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.alt' | translate">remove_red_eye</mat-icon>
-                                    </div>
-                                    <div>
-                                        <span class="alt-label">{{ altStatus() }}</span>
-                                    </div>
-                                </div>
-                            }
-
-                            <!-- Category -->
-                            @if (mainStatusInternal.category) {
-                                <div class="category margin-bottom-10">
-                                    <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.category' | translate">loyalty</mat-icon>
-                                    <span class="category-label">{{ mainStatusInternal.category.name }}</span>
-                                </div>
-                            }
-
-                            <!-- Location -->
-                            @if (location()) {
-                                <div class="location margin-bottom-10">
-                                    <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.place' | translate">place</mat-icon>
-                                    @if (location()?.name) {
-                                        <span class="location-label"><a class="dashed" target="_blank" [href]="mapsUrl()">{{ location()?.name }}</a> ({{ location()?.country?.name }})</span>
-                                    }
-                                </div>
-                            }
-                            @if (!location() && hasGpsCoordinations()) {
-                                <div class="location margin-bottom-10">
-                                    <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.place' | translate">place</mat-icon>
-                                    <span class="location-label"><a class="dashed" target="_blank" [href]="mapsUrl()">{{ 'pages.status.openMap' | translate }}</a> <small class="text-muted"> ({{ gpsLatitudeToDisplay() }}, {{ gpsLongitudeToDisplay() }})</small></span>
-                                </div>
-                            }
-
-                            <!-- License -->
-                            @if (license(); as internalLicense) {
-                                <div class="license margin-bottom-10">
-                                    <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.license' | translate">license</mat-icon>
-                                    @if (internalLicense.name) {
-                                        <span class="license-label">
-                                            @if (internalLicense.url) {
-                                                <a class="dashed" target="_blank" [href]="internalLicense.url">{{ internalLicense.name }}</a>
-                                                @if (internalLicense.code) {
-                                                    ({{ internalLicense.code }})
-                                                }
-                                            } @else {
-                                                {{ internalLicense.name }}
-                                                @if (internalLicense.code) {
-                                                    ({{ internalLicense.code }})
-                                                }
+                                            @if (exifInternal.model) {
+                                                <span>{{ exifInternal.model }}</span>
                                             }
                                         </span>
-                                    }
-                                </div>
-                            }
+                                    </div>
+                                }
 
-                            <!-- Exif -->
-                            @if (exif(); as exifInternal) {
-                                <div class="exif">
-                                    @if (exifInternal.make || exifInternal.model) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.camera' | translate">camera_alt</mat-icon>
-                                            <span class="exif-label">
-                                                @if (exifInternal.make) {
-                                                    <span>{{ exifInternal.make }}</span>&nbsp;
-                                                }
-                                                
-                                                @if (exifInternal.model) {
-                                                    <span>{{ exifInternal.model }}</span>
-                                                }
-                                            </span>
-                                        </div>
-                                    }
+                                @if (exifInternal.lens) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.lens' | translate">camera</mat-icon>
+                                        <span class="exif-label">{{ exifInternal.lens }}</span>
+                                    </div>
+                                }
 
-                                    @if (exifInternal.lens) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.lens' | translate">camera</mat-icon>
-                                            <span class="exif-label">{{ exifInternal.lens }}</span>
-                                        </div>
-                                    }
-
-                                    @if (exifInternal.focalLenIn35mmFilm || exifInternal.fNumber || exifInternal.exposureTime || exifInternal.photographicSensitivity) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.exposure' | translate">brightness_7</mat-icon>
+                                @if (exifInternal.focalLenIn35mmFilm || exifInternal.fNumber || exifInternal.exposureTime || exifInternal.photographicSensitivity) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.exposure' | translate">brightness_7</mat-icon>
+                                        <div class="exposure-values">
                                             @if (exifInternal.focalLenIn35mmFilm && exifInternal.focalLength) {
                                                 @if (exifInternal.focalLenIn35mmFilm === exifInternal.focalLength) {
-                                                    <span class="margin-right-15 exif-label" matTooltipPosition="right" [matTooltip]="'pages.status.tooltips.fullFrameLens' | translate">{{ getCleanFocalLength(exifInternal.focalLength) }}mm</span>
+                                                    <span class="exif-label" matTooltipPosition="right" [matTooltip]="'pages.status.tooltips.fullFrameLens' | translate">{{ getCleanFocalLength(exifInternal.focalLength) }}mm</span>
                                                 } @else {
-                                                    <span class="margin-right-15 exif-label" matTooltipPosition="right" [matTooltip]="'pages.status.tooltips.equivalentLens' | translate:{ focalLength: getCleanFocalLength(exifInternal.focalLenIn35mmFilm) }">{{ getCleanFocalLength(exifInternal.focalLength) }}mm</span>
+                                                    <span class="exif-label" matTooltipPosition="right" [matTooltip]="'pages.status.tooltips.equivalentLens' | translate:{ focalLength: getCleanFocalLength(exifInternal.focalLenIn35mmFilm) }">{{ getCleanFocalLength(exifInternal.focalLength) }}mm</span>
                                                 }
                                             } @else if (exifInternal.focalLenIn35mmFilm && !exifInternal.focalLength) {
-                                                <span class="margin-right-15 exif-label">{{ getCleanFocalLength(exifInternal.focalLenIn35mmFilm) }}mm</span>
+                                                <span class="exif-label">{{ getCleanFocalLength(exifInternal.focalLenIn35mmFilm) }}mm</span>
                                             } @else if (!exifInternal.focalLenIn35mmFilm && exifInternal.focalLength) {
-                                                <span class="margin-right-15 exif-label">{{ getCleanFocalLength(exifInternal.focalLength) }}mm</span>
+                                                <span class="exif-label">{{ getCleanFocalLength(exifInternal.focalLength) }}mm</span>
                                             }
 
                                             @if (exifInternal.fNumber) {
-                                                <span class="margin-right-15 exif-label">{{ exifInternal.fNumber | slice:0:7 }}</span>
+                                                <span class="exif-label">{{ exifInternal.fNumber | slice:0:7 }}</span>
                                             }
                                             @if (exifInternal.exposureTime) {
-                                                <span class="margin-right-15 exif-label">{{ exifInternal.exposureTime }}s</span>
+                                                <span class="exif-label">{{ exifInternal.exposureTime }}s</span>
                                             }
                                             @if (exifInternal.photographicSensitivity) {
-                                                <span class="margin-right-15 exif-label">ISO {{ exifInternal.photographicSensitivity }}</span>
+                                                <span class="exif-label">ISO {{ exifInternal.photographicSensitivity }}</span>
                                             }
                                         </div>
-                                    }
+                                    </div>
+                                }
 
-                                    @if (exifInternal.flash) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.flash' | translate">flash_on</mat-icon>
-                                            <span class="exif-label">{{ exifInternal.flash }}</span>
-                                        </div>
-                                    }
+                                @if (exifInternal.flash) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.flash' | translate">flash_on</mat-icon>
+                                        <span class="exif-label">{{ exifInternal.flash }}</span>
+                                    </div>
+                                }
 
-                                    @if (exifInternal.software) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.software' | translate">settings_photo_camera</mat-icon>
-                                            <span class="exif-label">{{ exifInternal.software }}</span>
-                                        </div>
-                                    }
+                                @if (exifInternal.software) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.software' | translate">settings_photo_camera</mat-icon>
+                                        <span class="exif-label">{{ exifInternal.software }}</span>
+                                    </div>
+                                }
 
-                                    @if (exifInternal.film) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.cameraRoll' | translate">camera_roll</mat-icon>
-                                            <span class="exif-label">{{ exifInternal.film }}</span>
-                                        </div>
-                                    }
+                                @if (exifInternal.film) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.cameraRoll' | translate">camera_roll</mat-icon>
+                                        <span class="exif-label">{{ exifInternal.film }}</span>
+                                    </div>
+                                }
 
-                                    @if (exifInternal.chemistry) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.developChemistry' | translate">experiment</mat-icon>
-                                            <span class="exif-label">{{ exifInternal.chemistry }}</span>
-                                        </div>
-                                    }
+                                @if (exifInternal.chemistry) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.developChemistry' | translate">experiment</mat-icon>
+                                        <span class="exif-label">{{ exifInternal.chemistry }}</span>
+                                    </div>
+                                }
 
-                                    @if (exifInternal.scanner) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.scanner' | translate">scanner</mat-icon>
-                                            <span class="exif-label">{{ exifInternal.scanner }}</span>
-                                        </div>
-                                    }
+                                @if (exifInternal.scanner) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.scanner' | translate">scanner</mat-icon>
+                                        <span class="exif-label">{{ exifInternal.scanner }}</span>
+                                    </div>
+                                }
 
-                                    @if (getCorrectIsoDate(exifInternal.createDate)) {
-                                        <div class="margin-bottom-10">
-                                            <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.photoCreatedDate' | translate">event</mat-icon>
-                                            <span class="exif-label">{{ getCorrectIsoDate(exifInternal.createDate) | localizedDate: 'short' }}</span>
-                                        </div>
-                                    }
-                                </div>
-                            }
+                                @if (getCorrectIsoDate(exifInternal.createDate)) {
+                                    <div class="status-metadata-row margin-bottom-10">
+                                        <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.photoCreatedDate' | translate">event</mat-icon>
+                                        <span class="exif-label">{{ getCorrectIsoDate(exifInternal.createDate) | localizedDate: 'short' }}</span>
+                                    </div>
+                                }
+                            </div>
+                        }
 
-                            <!-- HDR-->
-                            @if (hasHdrVersion()) {
-                                <div class="hdr margin-bottom-10">
-                                    <mat-icon class="margin-right-20" inline="true" [matTooltip]="'pages.status.tooltips.hdr' | translate">unknown_2</mat-icon>
-                                    <span class="hdr-label">{{ 'pages.status.hdr.highDynamicRange' | translate }} <span [matTooltip]="hasHdrSupport() ? ('pages.status.hdr.supportedByBrowser' | translate) : ('pages.status.hdr.notSupportedByBrowser' | translate)" class="fs-90 text-muted">{{ hasHdrSupport() ? ('pages.status.hdr.displayed' | translate) : ('pages.status.hdr.notDisplayed' | translate) }}</span></span>
-                                </div>
-                            }
+                        <!-- HDR-->
+                        @if (hasHdrVersion()) {
+                            <div class="status-metadata-row hdr margin-bottom-10">
+                                <mat-icon class="status-metadata-icon" [matTooltip]="'pages.status.tooltips.hdr' | translate">unknown_2</mat-icon>
+                                <span class="hdr-label">{{ 'pages.status.hdr.highDynamicRange' | translate }} <span [matTooltip]="hasHdrSupport() ? ('pages.status.hdr.supportedByBrowser' | translate) : ('pages.status.hdr.notSupportedByBrowser' | translate)" class="fs-90 text-muted">{{ hasHdrSupport() ? ('pages.status.hdr.displayed' | translate) : ('pages.status.hdr.notDisplayed' | translate) }}</span></span>
+                            </div>
+                        }
 
-                            <!-- Status properties -->
-                            <app-status-properties
-                                [status]="mainStatusInternal"
-                                [userListsEnabled]="isLoggedIn() && !isInVersionMode()"
-                                (boostedByClick)="onBoostedByDialog()"
-                                (favouritedByClick)="onFavouritedByDialog()" />
-                        </mat-card-content>
-                    </mat-card>
+                        <!-- Status properties -->
+                        <app-status-properties
+                            [status]="mainStatusInternal"
+                            [userListsEnabled]="isLoggedIn() && !isInVersionMode()"
+                            (boostedByClick)="onBoostedByDialog()"
+                            (favouritedByClick)="onFavouritedByDialog()" />
+                    </div>
 
                     <!-- Content Credentials -->
                     @if (contentCredentials(); as contentCredentialsInternal) {
-                        <mat-card class="content-credentials-card margin-bottom-20" appearance="outlined"
-                            [class.content-credentials-invalid]="contentCredentialsInternal.verificationStatus === 'invalid'"
-                            [class.content-credentials-warning]="contentCredentialsInternal.identityVerificationWarning && contentCredentialsInternal.verificationStatus !== 'invalid'"
-                            [class.content-credentials-neutral]="contentCredentialsInternal.verificationStatus === 'unknown'">
-                            <mat-card-header class="content-credentials-card-header">
-                                <mat-card-title class="status-panel-card-title content-credentials-card-title">
-                                    <span class="content-credentials-title">
-                                        <span class="content-credentials-icon" aria-hidden="true"></span>
-                                        <span>{{ 'pages.status.contentCredentials.title' | translate }}</span>
-                                    </span>
-                                    <button matIconButton type="button" (click)="openContentCredentialsDialog()" [matTooltip]="'pages.status.contentCredentials.details' | translate" [attr.aria-label]="'pages.status.contentCredentials.details' | translate">
-                                        <mat-icon>info</mat-icon>
-                                    </button>
-                                </mat-card-title>
-                            </mat-card-header>
-                            <mat-card-content>
-                                @if (contentCredentialsInternal.verificationStatus !== 'untrusted') {
-                                    <div class="content-credentials-validation margin-bottom-10">
-                                        @if (contentCredentialsInternal.verificationStatus === 'invalid') {
-                                            <mat-icon aria-hidden="true">warning</mat-icon>
-                                        }
-                                        <span>{{ ('pages.status.contentCredentials.validation.' + contentCredentialsInternal.verificationStatus) | translate }}</span>
-                                    </div>
-                                }
-                                @if (contentCredentialsInternal.verificationStatus === 'invalid' || contentCredentialsInternal.verificationStatus === 'unknown') {
-                                    <p class="text-muted">{{ 'pages.status.contentCredentials.unverifiedMetadata' | translate }}</p>
-                                }
-                                @if (contentCredentialsInternal.identityVerificationWarning) {
-                                    <div class="content-credentials-validation margin-bottom-10">
+                        <section class="status-section" aria-labelledby="content-credentials-title">
+                            <header class="content-credentials-header">
+                                <h2 class="status-section-title" id="content-credentials-title">
+                                    <span class="content-credentials-icon"
+                                        [attr.data-verification-status]="contentCredentialsInternal.verificationStatus"
+                                        [class.identity-verification-warning]="contentCredentialsInternal.identityVerificationWarning"
+                                        aria-hidden="true"></span>
+                                    <span>{{ 'pages.status.contentCredentials.title' | translate }}</span>
+                                </h2>
+                                <button matIconButton type="button" (click)="openContentCredentialsDialog()" [matTooltip]="'pages.status.contentCredentials.details' | translate" [attr.aria-label]="'pages.status.contentCredentials.details' | translate">
+                                    <mat-icon>info</mat-icon>
+                                </button>
+                            </header>
+                            @if (contentCredentialsInternal.verificationStatus !== 'untrusted') {
+                                <div class="content-credentials-validation margin-bottom-10">
+                                    @if (contentCredentialsInternal.verificationStatus === 'invalid') {
                                         <mat-icon aria-hidden="true">warning</mat-icon>
-                                        <span>{{ 'pages.status.contentCredentials.validation.identityUnavailable' | translate }}</span>
+                                    }
+                                    <span>{{ ('pages.status.contentCredentials.validation.' + contentCredentialsInternal.verificationStatus) | translate }}</span>
+                                </div>
+                            }
+                            @if (contentCredentialsInternal.verificationStatus === 'invalid' || contentCredentialsInternal.verificationStatus === 'unknown') {
+                                <p class="text-muted">{{ 'pages.status.contentCredentials.unverifiedMetadata' | translate }}</p>
+                            }
+                            @if (contentCredentialsInternal.identityVerificationWarning) {
+                                <div class="content-credentials-validation margin-bottom-10">
+                                    <mat-icon aria-hidden="true">warning</mat-icon>
+                                    <span>{{ 'pages.status.contentCredentials.validation.identityUnavailable' | translate }}</span>
+                                </div>
+                            }
+                            <div class="flex-col gap-8">
+                                @if (contentCredentialsInternal.author; as author) {
+                                    <div>
+                                        <span class="text-muted">{{ 'pages.status.contentCredentials.author' | translate }}</span>
+                                        <span class="margin-left-10">{{ author }}</span>
+                                    </div>
+                                } @else if (contentCredentialsInternal.signatureIssuer) {
+                                    <div>
+                                        <span class="text-muted">{{ 'dialogs.contentCredentials.labels.signedBy' | translate }}</span>
+                                        <span class="margin-left-10">{{ contentCredentialsInternal.signatureIssuer }}</span>
                                     </div>
                                 }
-                                <div class="flex-col gap-8">
-                                    @if (contentCredentialsInternal.author; as author) {
-                                        <div>
-                                            <span class="text-muted">{{ 'pages.status.contentCredentials.author' | translate }}</span>
-                                            <span class="margin-left-10">{{ author }}</span>
-                                        </div>
-                                    } @else if (contentCredentialsInternal.signatureIssuer) {
-                                        <div>
-                                            <span class="text-muted">{{ 'dialogs.contentCredentials.labels.signedBy' | translate }}</span>
-                                            <span class="margin-left-10">{{ contentCredentialsInternal.signatureIssuer }}</span>
-                                        </div>
-                                    }
 
-                                    @if (contentCredentialsInternal.appOrDeviceUsed) {
-                                        <div>
-                                            <span class="text-muted">{{ 'pages.status.contentCredentials.appOrDeviceUsed' | translate }}</span>
-                                            <span class="margin-left-10">{{ contentCredentialsInternal.appOrDeviceUsed }}</span>
-                                        </div>
-                                    }
+                                @if (contentCredentialsInternal.appOrDeviceUsed) {
+                                    <div>
+                                        <span class="text-muted">{{ 'pages.status.contentCredentials.appOrDeviceUsed' | translate }}</span>
+                                        <span class="margin-left-10">{{ contentCredentialsInternal.appOrDeviceUsed }}</span>
+                                    </div>
+                                }
 
-                                    @if (contentCredentialsInternal.softwareAgent || contentCredentialsInternal.claimGenerator) {
-                                        <div>
-                                            <span class="text-muted">{{ 'pages.status.contentCredentials.equipmentOrApplication' | translate }}</span>
-                                            <span class="margin-left-10">{{ contentCredentialsInternal.softwareAgent ?? contentCredentialsInternal.claimGenerator }}</span>
-                                        </div>
-                                    }
+                                @if (contentCredentialsInternal.softwareAgent || contentCredentialsInternal.claimGenerator) {
+                                    <div>
+                                        <span class="text-muted">{{ 'pages.status.contentCredentials.equipmentOrApplication' | translate }}</span>
+                                        <span class="margin-left-10">{{ contentCredentialsInternal.softwareAgent ?? contentCredentialsInternal.claimGenerator }}</span>
+                                    </div>
+                                }
 
-                                    @if (contentCredentialsInternal.verificationStatus === 'untrusted') {
-                                        <div class="text-muted fs-90">{{ 'pages.status.contentCredentials.validation.untrusted' | translate }}</div>
-                                    }
-                                </div>
-                            </mat-card-content>
+                                @if (contentCredentialsInternal.verificationStatus === 'untrusted') {
+                                    <div class="text-muted fs-90">{{ 'pages.status.contentCredentials.validation.untrusted' | translate }}</div>
+                                }
+                            </div>
                             @if (contentCredentialsInternal.aiGenerated && (contentCredentialsInternal.verificationStatus === 'verified' || contentCredentialsInternal.verificationStatus === 'untrusted')) {
-                                <mat-card-actions class="content-credentials-card-footer">
+                                <div class="content-credentials-footer">
                                     <div class="ai-generated-tag">
                                         <mat-icon>smart_toy</mat-icon>
                                         <span>{{ 'pages.status.contentCredentials.aiGenerated' | translate }}</span>
                                     </div>
-                                </mat-card-actions>
+                                </div>
                             }
-                        </mat-card>
+                        </section>
                     }
 
                     <!-- Comments -->
-                    <mat-card class="margin-bottom-20" appearance="outlined">
-                            <mat-card-header>
-                                <mat-card-title class="status-panel-card-title">{{ 'pages.status.comments.title' | translate }}</mat-card-title>
-                            </mat-card-header>
-                            <mat-card-content>
-                                @if (signedInUser(); as signedInUserInternal) {
-                                    <app-comment-reply [signedInUser]="signedInUserInternal" [status]="mainStatusInternal" [disabled]="isInVersionMode()" (added)="onCommentAdded()" />
-                                }
+                    <section class="status-section" [attr.aria-label]="'pages.status.comments.title' | translate">
+                        @if (signedInUser(); as signedInUserInternal) {
+                            <app-comment-reply [signedInUser]="signedInUserInternal" [status]="mainStatusInternal" [disabled]="isInVersionMode()" (added)="onCommentAdded()" />
+                        }
 
-                                @if ((comments()?.length ?? 0) > 0) {
-                                    @for (comment of comments(); track comment.status.id) {
-                                        <div
-                                            appViewportObserver
-                                            class="padding-top-10 comments"
-                                            [attr.id]="'comment-' + comment.status.id"
-                                            [observeKey]="pendingHighlightedCommentId() === comment.status.id ? 1 : 0"
-                                            [class.highlighted-comment]="highlightedCommentId() === comment.status.id"
-                                            (viewportChange)="onCommentViewportChange(comment.status.id, $event)">
-                                            <div class="flex-row gap-8" [class]="{ 'replies': !comment.showDivider, 'padding-top-15': comment.showDivider }">
-                                                <a [routerLink]="[ '/@' + $safeNavigationMigration(comment.status.user?.userName) ]" class="comment-avatar" [attr.aria-label]="'pages.status.actions.openProfileAriaLabel' | translate:{ userName: $safeNavigationMigration(comment.status.user?.userName) }">
-                                                    <app-avatar [user]="comment.status.user" [size]="avatarSize.medium" />
-                                                </a>
-                                                <div class="comment-content">
-                                                    <div class="comment-author-name">
-                                                        <a [routerLink]="[ '/@' + $safeNavigationMigration(comment.status.user?.userName) ]" class="margin-right-5 fw-600">{{ comment.status.user?.name }}</a>
-                                                    </div>
-                                                    <div class="comment-user-name">
-                                                        <span class="fw-400 fs-90 text-muted">&#64;{{ comment.status.user?.userName }}</span>
-                                                    </div>
-                                                    <div class="comment-text">
-                                                        <div [innerHTML]="comment.status.noteHtml"></div>
-                                                    </div>
-
-                                                    @if (commentHasImages(comment)) {
-                                                        <div class="comment-images-container" (click)="openCommentImagesInFullScreen(comment)" (keydown.enter)="openCommentImagesInFullScreen(comment)" tabindex="0">
-                                                            @for (commentAttachment of commentImagesToDisplay(comment); track commentAttachment.id) {
-                                                                <img [src]="getCommentAttachmentUrl(commentAttachment)" class="" [alt]="getCommentAttachmentAlt(commentAttachment) ?? ('common.labels.statusImage' | translate)" />
-                                                            }
-                                                        </div>
-                                                    }
-                                                </div>
-
-                                                @if (signedInUser()) {
-                                                    <div class="comment-actions flex-grow-1 text-right">
-                                                        @if (comment.status.favourited) {
-                                                            <mat-icon class="favourited fill-symbol">star</mat-icon>
-                                                        }
-
-                                                        <button matIconButton [matMenuTriggerFor]="menu" class="margin-right-10" [attr.aria-label]="'common.labels.moreOptions' | translate">
-                                                            <mat-icon>more_vert</mat-icon>
-                                                        </button>
-                                                        <mat-menu #menu="matMenu">
-                                                            @if (!comment.status.favourited) {
-                                                                <button mat-menu-item (click)="favouriteComment(comment.status)">
-                                                                    <mat-icon>star_border</mat-icon>
-                                                                    <span>{{ 'pages.status.comments.actions.like' | translate }}</span>
-                                                                </button>
-                                                            }
-                                                            @if (comment.status.favourited) {
-                                                                <button mat-menu-item (click)="unFavouriteComment(comment.status)">
-                                                                    <mat-icon>star</mat-icon>
-                                                                    <span>{{ 'pages.status.comments.actions.unlike' | translate }}</span>
-                                                                </button>
-                                                            }
-                                                            <button mat-menu-item (click)="onReply(comment.status)">
-                                                                <mat-icon>reply</mat-icon>
-                                                                <span>{{ 'pages.status.comments.actions.reply' | translate }}</span>
-                                                            </button>
-                                                            <button mat-menu-item (click)="onCommentFavouritedByDialog(comment.status)">
-                                                                <mat-icon class="fill-symbol">grade</mat-icon>
-                                                                <span>{{ 'pages.status.menu.favouritedBy' | translate }}</span>
-                                                            </button>
-                                                            <mat-divider />
-                                                            <button mat-menu-item (click)="onReportDialog(comment.status)">
-                                                                <mat-icon>warning</mat-icon>
-                                                                <span>{{ 'pages.status.comments.actions.report' | translate }}</span>
-                                                            </button>
-                                                            @if (shouldDisplayDeleteCommentButton(comment.status)) {
-                                                                <button mat-menu-item (click)="onDeleteComment(comment.status)">
-                                                                    <mat-icon class="outline-symbol">delete</mat-icon>
-                                                                    <span>{{ 'common.actions.delete' | translate }}</span>
-                                                                </button>
-                                                            }
-                                                        </mat-menu>
-                                                    </div>
-                                                }
+                        @if ((comments()?.length ?? 0) > 0) {
+                            @for (comment of comments(); track comment.status.id) {
+                                <div
+                                    appViewportObserver
+                                    class="padding-top-10 comments"
+                                    [attr.id]="'comment-' + comment.status.id"
+                                    [observeKey]="pendingHighlightedCommentId() === comment.status.id ? 1 : 0"
+                                    [class.highlighted-comment]="highlightedCommentId() === comment.status.id"
+                                    (viewportChange)="onCommentViewportChange(comment.status.id, $event)">
+                                    <div class="flex-row gap-8" [class]="{ 'replies': !comment.showDivider, 'padding-top-15': comment.showDivider }">
+                                        <a [routerLink]="[ '/@' + $safeNavigationMigration(comment.status.user?.userName) ]" class="comment-avatar" [attr.aria-label]="'pages.status.actions.openProfileAriaLabel' | translate:{ userName: $safeNavigationMigration(comment.status.user?.userName) }">
+                                            <app-avatar [user]="comment.status.user" [size]="avatarSize.medium" />
+                                        </a>
+                                        <div class="comment-content">
+                                            <div class="comment-author-name">
+                                                <a [routerLink]="[ '/@' + $safeNavigationMigration(comment.status.user?.userName) ]" class="margin-right-5 fw-600">{{ comment.status.user?.name }}</a>
+                                            </div>
+                                            <div class="comment-user-name">
+                                                <span class="fw-400 fs-90 text-muted">&#64;{{ comment.status.user?.userName }}</span>
+                                            </div>
+                                            <div class="comment-text">
+                                                <div [innerHTML]="comment.status.noteHtml"></div>
                                             </div>
 
-                                            <div class="flex-row flex-responsive gap-horizontal-16 margin-left-40" [class.replies]="!comment.showDivider">
-                                                <div class="text-muted fs-80">{{ comment.status.createdAt | ago }}</div>
-                                                <div class="comment-favourites text-muted fs-80">
-                                                    @if (comment.status.favouritesCount > 0) {
-                                                        @if (isLoggedIn() && !isInVersionMode()) {
-                                                            <button type="button" class="comment-favourites-action" (click)="onCommentFavouritedByDialog(comment.status)" [matTooltip]="'components.statusProperties.attrs.numberOfLikes' | translate" [attr.aria-label]="'pages.status.menu.favouritedBy' | translate">
-                                                                <mat-icon>star</mat-icon>
-                                                            </button>
-                                                        } @else {
-                                                            <mat-icon [matTooltip]="'components.statusProperties.attrs.numberOfLikes' | translate" [attr.aria-label]="'components.statusProperties.attrs.numberOfLikes' | translate">star</mat-icon>
-                                                        }
-                                                        <span>
-                                                            {{ 'pages.status.comments.likedByPrefix' | translate: { count: comment.status.favouritesCount } }}
-                                                        </span>
+                                            @if (commentHasImages(comment)) {
+                                                <div class="comment-images-container" (click)="openCommentImagesInFullScreen(comment)" (keydown.enter)="openCommentImagesInFullScreen(comment)" tabindex="0">
+                                                    @for (commentAttachment of commentImagesToDisplay(comment); track commentAttachment.id) {
+                                                        <img [src]="getCommentAttachmentUrl(commentAttachment)" class="" [alt]="getCommentAttachmentAlt(commentAttachment) ?? ('common.labels.statusImage' | translate)" />
                                                     }
                                                 </div>
-                                            </div>
-
-                                            @if (replyStatus()?.id === comment.status.id) {
-                                                @if (signedInUser(); as signedInUserInternal) {
-                                                    <div class="text-right padding-top-5">
-                                                        <app-comment-reply [signedInUser]="signedInUserInternal" [status]="comment.status" [showCancel]="true" (clickCancel)="onReply(undefined)" (added)="onCommentAdded()" />
-                                                    </div>
-                                                }
                                             }
                                         </div>
+
+                                        @if (signedInUser()) {
+                                            <div class="comment-actions flex-grow-1 text-right">
+                                                @if (comment.status.favourited) {
+                                                    <mat-icon class="favourited fill-symbol">star</mat-icon>
+                                                }
+
+                                                <button matIconButton [matMenuTriggerFor]="menu" class="margin-right-10" [attr.aria-label]="'common.labels.moreOptions' | translate">
+                                                    <mat-icon>more_vert</mat-icon>
+                                                </button>
+                                                <mat-menu #menu="matMenu">
+                                                    @if (!comment.status.favourited) {
+                                                        <button mat-menu-item (click)="favouriteComment(comment.status)">
+                                                            <mat-icon>star_border</mat-icon>
+                                                            <span>{{ 'pages.status.comments.actions.like' | translate }}</span>
+                                                        </button>
+                                                    }
+                                                    @if (comment.status.favourited) {
+                                                        <button mat-menu-item (click)="unFavouriteComment(comment.status)">
+                                                            <mat-icon>star</mat-icon>
+                                                            <span>{{ 'pages.status.comments.actions.unlike' | translate }}</span>
+                                                        </button>
+                                                    }
+                                                    <button mat-menu-item (click)="onReply(comment.status)">
+                                                        <mat-icon>reply</mat-icon>
+                                                        <span>{{ 'pages.status.comments.actions.reply' | translate }}</span>
+                                                    </button>
+                                                    <button mat-menu-item (click)="onCommentFavouritedByDialog(comment.status)">
+                                                        <mat-icon class="fill-symbol">grade</mat-icon>
+                                                        <span>{{ 'pages.status.menu.favouritedBy' | translate }}</span>
+                                                    </button>
+                                                    <mat-divider />
+                                                    <button mat-menu-item (click)="onReportDialog(comment.status)">
+                                                        <mat-icon>warning</mat-icon>
+                                                        <span>{{ 'pages.status.comments.actions.report' | translate }}</span>
+                                                    </button>
+                                                    @if (shouldDisplayDeleteCommentButton(comment.status)) {
+                                                        <button mat-menu-item (click)="onDeleteComment(comment.status)">
+                                                            <mat-icon class="outline-symbol">delete</mat-icon>
+                                                            <span>{{ 'common.actions.delete' | translate }}</span>
+                                                        </button>
+                                                    }
+                                                </mat-menu>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="flex-row flex-responsive gap-horizontal-16 margin-left-40" [class.replies]="!comment.showDivider">
+                                        <div class="text-muted fs-80">{{ comment.status.createdAt | ago }}</div>
+                                        <div class="comment-favourites text-muted fs-80">
+                                            @if (comment.status.favouritesCount > 0) {
+                                                @if (isLoggedIn() && !isInVersionMode()) {
+                                                    <button type="button" class="comment-favourites-action" (click)="onCommentFavouritedByDialog(comment.status)" [matTooltip]="'components.statusProperties.attrs.numberOfLikes' | translate" [attr.aria-label]="'pages.status.menu.favouritedBy' | translate">
+                                                        <mat-icon>star</mat-icon>
+                                                    </button>
+                                                } @else {
+                                                    <mat-icon [matTooltip]="'components.statusProperties.attrs.numberOfLikes' | translate" [attr.aria-label]="'components.statusProperties.attrs.numberOfLikes' | translate">star</mat-icon>
+                                                }
+                                                <span>
+                                                    {{ 'pages.status.comments.likedByPrefix' | translate: { count: comment.status.favouritesCount } }}
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    @if (replyStatus()?.id === comment.status.id) {
+                                        @if (signedInUser(); as signedInUserInternal) {
+                                            <div class="text-right padding-top-5">
+                                                <app-comment-reply [signedInUser]="signedInUserInternal" [status]="comment.status" [showCancel]="true" (clickCancel)="onReply(undefined)" (added)="onCommentAdded()" />
+                                            </div>
+                                        }
                                     }
-                                }
+                                </div>
+                            }
+                        }
 
-                                @if ((comments()?.length ?? 0) === 0) {
-                                    <div>{{ 'pages.status.comments.noComments' | translate }}</div>
-                                }
-
-                            </mat-card-content>
-                    </mat-card>
+                        @if ((comments()?.length ?? 0) === 0) {
+                            <div class="comments-empty">{{ 'pages.status.comments.noComments' | translate }}</div>
+                        }
+                    </section>
 
                     <!-- Versions -->
                     @if (versions() && versions().length) {
-                        <mat-card appearance="outlined">
-                            <mat-card-content>
-                                <div class="versions">
-                                    <mat-form-field appearance="outline">
-                                        <mat-label>{{ 'pages.status.versions.previousVersions' | translate }}</mat-label>
-                                        <mat-select [(value)]="versionId" (selectionChange)="onVersionChange()">
-                                            <mat-option value="">{{ 'pages.status.versions.latestVersion' | translate }}</mat-option>
-                                            @for (version of versions(); track version.id) {
-                                                <mat-option [value]="version.id">{{ version.orginalStatusUpdatedAt | localizedDate:'medium' }}</mat-option>
-                                            }
-                                        </mat-select>
-                                    </mat-form-field>
-                                </div>
-                            </mat-card-content>
-                        </mat-card>
+                        <div class="status-section versions">
+                            <mat-form-field appearance="outline">
+                                <mat-label>{{ 'pages.status.versions.previousVersions' | translate }}</mat-label>
+                                <mat-select [(value)]="versionId" (selectionChange)="onVersionChange()">
+                                    <mat-option value="">{{ 'pages.status.versions.latestVersion' | translate }}</mat-option>
+                                    @for (version of versions(); track version.id) {
+                                        <mat-option [value]="version.id">{{ version.orginalStatusUpdatedAt | localizedDate:'medium' }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
                     }
 
                 </div>

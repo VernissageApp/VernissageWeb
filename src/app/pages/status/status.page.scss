@@ -1,3 +1,5 @@
+@use '../../../styles/variables' as colors;
+
 .photo-margin-top {
     height: 25px;
     background-color: #202020;
@@ -175,24 +177,16 @@
     display: flex;
 }
 
-.content-credentials-card {
-    border-color: #9acd00;
-}
+.status-section {
+    padding-block: 16px;
 
-.content-credentials-invalid {
-    border: 2px solid var(--mat-sys-error);
-
-    .content-credentials-validation {
-        color: var(--mat-sys-error);
+    &:first-child {
+        padding-block-start: 0;
     }
-}
 
-.content-credentials-neutral {
-    border-color: var(--mat-sys-outline);
-}
-
-.content-credentials-warning {
-    border: 2px solid #c28a00;
+    & + & {
+        border-block-start: 1px solid var(--mat-divider-color, var(--mat-sys-outline-variant));
+    }
 }
 
 .content-credentials-validation {
@@ -205,48 +199,58 @@
     }
 }
 
-.content-credentials-card-header {
-    ::ng-deep .mat-mdc-card-header-text {
-        width: 100%;
-    }
-}
-
-.status-panel-card-title {
+.status-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-block: 0;
     font-size: 18px;
+    font-weight: 500;
     line-height: 24px;
 }
 
-.content-credentials-card-title {
+.content-credentials-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    width: 100%;
-}
+    margin-block-end: 8px;
 
-.content-credentials-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    button {
+        flex-shrink: 0;
+    }
 }
 
 .content-credentials-icon {
-    display: inline-block;
+    flex-shrink: 0;
     width: 24px;
     height: 24px;
-    background-image: url('/assets/cr-light.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
+    background-color: currentColor;
+    mask: url('/assets/cr-light.svg') center / contain no-repeat;
+    color: light-dark(#587500, #9acd00);
+
+    &[data-verification-status='unknown'] {
+        color: var(--mat-sys-outline);
+    }
+
+    &.identity-verification-warning {
+        color: light-dark(#925d00, #c28a00);
+    }
+
+    &[data-verification-status='invalid'] {
+        color: var(--mat-sys-error);
+    }
+
+    @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
 }
 
-:host-context(body.dark-theme) .content-credentials-icon {
-    background-image: url('/assets/cr-dark.svg');
-}
-
-.content-credentials-card-footer {
+.content-credentials-footer {
     display: flex;
     justify-content: flex-end;
-    padding: 0 16px 16px;
+    margin-block-start: 12px;
 }
 
 .ai-generated-tag {
@@ -408,13 +412,6 @@
     }
 }
 
-.status-details-card {
-    ::ng-deep .mat-mdc-card-content {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-}
-
 .followed-hashtags {
     margin-top: 8px;
     margin-bottom: 12px;
@@ -424,73 +421,47 @@
     gap: 8px;
 }
 
-.category {
-    mat-icon {
-        transform: scale(1.6);
-        opacity: 0.8;
-    }
-
-    .category-label {
-        font-weight: 600;
-        vertical-align: top;
-    } 
+.status-metadata-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    overflow-wrap: anywhere;
 }
 
-.location {
-    mat-icon {
-        transform: scale(1.6);
-        opacity: 0.8;
-    }
-
-    .location-label {
-        vertical-align: top;
-    } 
+.status-metadata-icon {
+    font-size: 18px;
+    line-height: 1;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline: 2px 14px;
+    margin-block-start: 1px;
+    vertical-align: top;
+    color: colors.$grey-color;
 }
 
-.license {
-    mat-icon {
-        transform: scale(1.6);
-        opacity: 0.8;
-    }
-
-    .license-label {
-        vertical-align: top;
-    } 
+.category-label,
+.location-label,
+.license-label,
+.exif-label,
+.hdr-label,
+.alt-label {
+    vertical-align: top;
 }
 
-.exif {
-    mat-icon {
-        transform: scale(1.6);
-        opacity: 0.8;
-    }
-
-    .exif-label {
-        vertical-align: top;
-    }
+.category-label {
+    font-weight: 600;
 }
 
-.hdr {
-    mat-icon {
-        transform: scale(1.6);
-        opacity: 0.8;
-    }
-
-    .hdr-label {
-        vertical-align: top;
-    }
+.alt-label {
+    font-style: italic;
+    white-space: pre-wrap;
 }
 
-.alt {
-    mat-icon {
-        transform: scale(1.6);
-        opacity: 0.8;
-    }
-
-    .alt-label {
-        font-style: italic;
-        vertical-align: top;
-        white-space: pre-wrap;
-    }
+.exposure-values {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 15px;
+    min-width: 0;
 }
 
 .properties {
@@ -511,6 +482,10 @@
     ::ng-deep .mat-mdc-form-field-subscript-wrapper {
         height: 0;
     }
+}
+
+.comments-empty {
+    color: light-dark(#686868, #9a9a9a);
 }
 
 .comments {
