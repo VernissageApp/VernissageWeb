@@ -370,6 +370,17 @@ mat-panel-description {
     font-size: 0.9em;
 }
 
+// WebKit needs an explicit zero minimum for the expansion panel's animated grid row.
+mat-expansion-panel.mat-expansion-panel {
+    > .mat-expansion-panel-content-wrapper {
+        grid-template-rows: minmax(0, 0fr);
+    }
+
+    &.mat-expanded > .mat-expansion-panel-content-wrapper {
+        grid-template-rows: minmax(0, 1fr);
+    }
+}
+
 /*
  * Other general styles for application components.
  */
