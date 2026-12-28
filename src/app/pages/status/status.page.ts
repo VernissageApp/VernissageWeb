@@ -1,3 +1,4 @@
+import { WithoutImagesPipe } from '../../pipes/without-images.pipe';
 import { Component, HostListener, ElementRef, OnInit, OnDestroy, PLATFORM_ID, signal, viewChild, computed, ChangeDetectionStrategy, inject, model, DOCUMENT, viewChildren } from '@angular/core';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { decode } from 'blurhash';
@@ -28,7 +29,7 @@ import { License } from 'src/app/models/license';
 import { WindowService } from 'src/app/services/common/window.service';
 import { RoutingStateService } from 'src/app/services/common/routing-state.service';
 import { isPlatformBrowser, Location as NgLocation, SlicePipe } from '@angular/common';
-import { Meta, SafeHtml, Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { LoadingService } from 'src/app/services/common/loading.service';
 import { DeviceDetectorService } from 'ngx-device-detector';
 import { FocusTrackerService } from 'src/app/services/common/focus-tracker.service';
@@ -68,7 +69,7 @@ import { ViewportObserverDirective } from '../../directives/viewport-observer.di
     templateUrl: './status.page.html',
     styleUrls: ['./status.page.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [MatIcon, MatButton, GalleryComponent, MatIconButton, MatTooltip, MatMenuTrigger, MatMenu, MatMenuItem, MatDivider, MatProgressSpinner, MiniUserCardComponent, UserCardComponent, HrefToRouterLinkDirective, NoteProcessorDirective, TagComponent, StatusPropertiesComponent, CommentReplyComponent_1, RouterLink, AvatarComponent, MatFormField, MatLabel, MatSelect, MatOption, SlicePipe, TranslatePipe, AgoPipe, LocalizedDatePipe, ViewportObserverDirective]
+    imports: [WithoutImagesPipe, MatIcon, MatButton, GalleryComponent, MatIconButton, MatTooltip, MatMenuTrigger, MatMenu, MatMenuItem, MatDivider, MatProgressSpinner, MiniUserCardComponent, UserCardComponent, HrefToRouterLinkDirective, NoteProcessorDirective, TagComponent, StatusPropertiesComponent, CommentReplyComponent_1, RouterLink, AvatarComponent, MatFormField, MatLabel, MatSelect, MatOption, SlicePipe, TranslatePipe, AgoPipe, LocalizedDatePipe, ViewportObserverDirective]
 })
 export class StatusPage extends ResponsiveComponent implements OnInit, OnDestroy {
     protected readonly avatarSize = AvatarSize;
@@ -95,7 +96,7 @@ export class StatusPage extends ResponsiveComponent implements OnInit, OnDestroy
     protected imageAspectRatio = computed(() => this.imageWidth() / this.imageHeight());
     protected imageWidthAtMaxHeight = computed(() => `${600 * this.imageAspectRatio()}px`);
     protected isLoggedIn = signal(false);
-    protected rendered = signal<SafeHtml>('');
+    protected rendered = signal<string>('');
     protected hasHdrSupport = signal(false);
 
     protected contentCredentials = signal<C2paContentCredentials | undefined>(undefined);

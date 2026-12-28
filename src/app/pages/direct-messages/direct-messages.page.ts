@@ -1,3 +1,4 @@
+import { WithoutImagesPipe } from '../../pipes/without-images.pipe';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, OnDestroy, OnInit, PLATFORM_ID, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,7 +42,7 @@ import { InstanceService } from '../../services/http/instance.service';
     styleUrls: ['./direct-messages-sidebar.scss', './direct-messages.page.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { subscriptSizing: 'dynamic' } }],
-    imports: [FormsModule, CdkTextareaAutosize, LocalizedDatePipe, LocalMentionsPipe, TranslatePipe, MatButton, MatIconButton, MatIcon, MatMenu, MatMenuItem,
+    imports: [WithoutImagesPipe, FormsModule, CdkTextareaAutosize, LocalizedDatePipe, LocalMentionsPipe, TranslatePipe, MatButton, MatIconButton, MatIcon, MatMenu, MatMenuItem,
         MatMenuTrigger, MatProgressSpinner, AvatarComponent, UserSelectorComponent, ViewportObserverDirective, InputActivityDirective, HrefToRouterLinkDirective, RouterLink]
 })
 export class DirectMessagesPage implements OnInit, OnDestroy {
