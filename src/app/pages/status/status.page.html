@@ -248,7 +248,7 @@
 
                         <!-- Note -->
                         <div appHrefToRouterLink>
-                            <div id="note" class="note margin-top-10 margin-bottom-10" appNoteProcessor [innerHTML]="rendered()"></div>
+                            <div id="note" class="note margin-top-10 margin-bottom-10" appNoteProcessor [innerHTML]="rendered() | withoutImages"></div>
                         </div>
 
                         <!-- Followed hashtags -->
@@ -530,7 +530,7 @@
                                                 <span class="fw-400 fs-90 text-muted">&#64;{{ comment.status.user?.userName }}</span>
                                             </div>
                                             <div class="comment-text">
-                                                <div [innerHTML]="comment.status.noteHtml"></div>
+                                                <div [innerHTML]="comment.status.noteHtml | withoutImages"></div>
                                             </div>
 
                                             @if (commentHasImages(comment)) {
