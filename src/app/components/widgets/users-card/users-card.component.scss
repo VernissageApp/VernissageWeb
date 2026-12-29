@@ -18,16 +18,27 @@
         }
     }
 
-    .user-name {
-        display: inline-block;
+    .user-identity {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 10px;
+        white-space: nowrap;
     }
 
     .verification-badge {
-        display: inline-block;
-        padding-left: 10px;
-        text-wrap: nowrap;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+
+        .green-link ::ng-deep p {
+            display: inline;
+            margin: 0;
+        }
 
         .verification-icon {
+            flex: none;
+            transform: translateY(-3px);
             width: 14px;
             height: 14px;
         }
